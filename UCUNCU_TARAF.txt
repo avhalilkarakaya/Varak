@@ -24,9 +24,17 @@ Tesseract OCR 5.5.3 (UB Mannheim Windows derlemesi)
   Tesseract kurulumunun içerdiği diğer kütüphanelerin lisansları araclar\tesseract
   klasöründe kendi dosyalarıyla birlikte yer alır.
 
-Tesseract dil modelleri (tur, ara, fas, eng, deu, osd)
+Tesseract dil modelleri (tur, ara, eng, deu, osd)
   Lisans: Apache License 2.0
   Kaynak: https://github.com/tesseract-ocr/tessdata
+
+Matbu Osmanlıca modeli (ota)
+  Varak projesince tessdata_best Arapça modeli (Apache License 2.0,
+  https://github.com/tesseract-ocr/tessdata_best) temel alınarak ince ayarla eğitilmiştir.
+  Eğitim verisi: OpenITI arabic_print_data deposunun Osmanlı matbaa harfi klasörleri
+  (https://github.com/OpenITI/arabic_print_data). Verinin hazırlanmasında emeği geçen
+  OpenITI ekibine teşekkür ederiz.
+  Bulunduğu yer: araclar\tesseract\tessdata\ota.traineddata
 
 Yazı tipleri: Literata, Source Sans 3, Noto Naskh Arabic
   Lisans: SIL Open Font License 1.1 (lisanslar\yazi-tipleri)

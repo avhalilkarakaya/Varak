@@ -356,7 +356,7 @@ fn durum(f: impl FnOnce(&mut Durum)) {
 
 /// Aynı harfin farklı kodlanmış biçimlerini profile göre tek tipe getirir; böylece
 /// aramada bu farklar engel olmaz. Osmanlıca (fas içeren) profilde Farsça biçim
-/// (ی، ک), diğerlerinde Arapça biçim (ي، ك) esas alınır. Kaşide (ـ) silinir.
+/// (ی، ک، ه), diğerlerinde Arapça biçim (ي، ك) esas alınır. Kaşide (ـ) silinir.
 /// Hemzeli elifler ve Arapçadaki elif maksure (ى) anlamı etkilediği için korunur.
 fn bicim_birligi(metin: &str, dil: &str) -> String {
     let farsca = dil.contains("fas");
@@ -366,6 +366,7 @@ fn bicim_birligi(metin: &str, dil: &str) -> String {
         .map(|c| match (farsca, c) {
             (true, '\u{064A}' | '\u{0649}') => '\u{06CC}', // ي ى → ی
             (true, '\u{0643}') => '\u{06A9}',               // ك → ک
+            (true, '\u{06D5}') => '\u{0647}',               // ە → ه (ota modelinin eğitim verisinden)
             (false, '\u{06CC}') => '\u{064A}',              // ی → ي
             (false, '\u{06A9}') => '\u{0643}',              // ک → ك
             _ => c,
@@ -469,15 +470,11 @@ fn sayfa_oku(kaynak: &Path, resim: bool, i: usize, is_k: &Path, dil: &str, yon: 
     Ok(())
 }
 
-/// Osmanlıca profillerinde Arapça için "best", Farsça için "fast" model kullanılır.
-/// Ölçüm (osmanlica.com matbu nesih, 19 sayfa): CER %24,3 → %21,4, süre +%22
-/// (ikisi de "best" olsaydı %21,0, süre +%50). Arapça profili standart modelde kalır.
+/// Osmanlıca profilleri (ara+fas) Varak'ın eğittiği matbu Osmanlıca modeliyle (ota) okunur.
+/// Ölçüm (osmanlica.com matbu nesih, 19 sayfa): CER %24,3 (standart ara+fas) → %11,6;
+/// karışık profilde (Türkçe ile) %32,0 → %20,5. Arapça profili standart modelde kalır.
 fn tesseract_dili(dil: &str) -> String {
-    if dil.contains("fas") {
-        dil.replace("ara", "ara_best").replace("fas", "fas_fast")
-    } else {
-        dil.to_string()
-    }
+    dil.replace("ara+fas", "ota")
 }
 
 /// Yazısı küçük kalan düşük çözünürlüklü sayfa görüntüsünü (uzun kenar < 1600 px, satır yüksekliği

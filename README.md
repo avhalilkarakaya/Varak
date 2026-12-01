@@ -14,6 +14,8 @@ basic PDF page operations. An English summary is at the end of this page.*
 - Girdi: PDF, JPEG, PNG, TIFF (çok sayfalı dahil), BMP, WebP.
 - Diller: Türkçe, Osmanlıca (matbu), Arapça, İngilizce, Almanca ve karışık profiller
   (Osmanlıca + Türkçe, Türkçe + Arapça, Türkçe + İngilizce).
+- Matbu Osmanlıca, Varak için eğitilmiş özel bir Tesseract modeliyle (`modeller/ota.traineddata`)
+  okunur. osmanlica.com matbu nesih test setinde karakter hata oranı %11,6'dır (standart modellerle %24,3).
 - Metin özgün alfabesinde kalır; çeviri yapılmaz. Arap harfli metin Adobe Reader'da doğru
   yönde seçilir, kopyalanır ve aranır.
 - Çıktı: aranabilir PDF (isteğe bağlı PDF/A), düz metin (.txt), Word (.docx), EPUB.
